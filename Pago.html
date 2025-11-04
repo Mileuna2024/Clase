@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pago - Tarjeta de Crédito o Débito</title>
+  <link rel="stylesheet" href="Styles.css" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+</head>
+<body id="body">
+ <header class="bg-hotel-header py-4 shadow-sm">
+  <nav class="container d-flex justify-content-between align-items-center flex-wrap">
+    <h1 class="hotel-logo mb-0">Hotel <span class="resaltado">CHEIJO</span> Resort</h1>
+    <ul class="nav gap-3 menu-principal">
+    </ul>
+  </nav>
+</header>
+
+
+  <main class="container my-5">
+    <div class="bg-white bg-opacity-75 p-5 rounded shadow mx-auto contenedor-pago">
+      <h2 class="mb-4">Tarjeta de crédito o débito</h2>
+
+      <div class="mb-4 d-flex justify-content-between">
+        <img src="img/Iconos/Visa.jpg" alt="Visa" class="img-fluid logos-tarjetas" />
+        <img src="img/Iconos/Mastercad.jpeg" alt="Mastercard" class="img-fluid logos-tarjetas" />
+        <img src="img/Iconos/Amex.jpeg" alt="American Express" class="img-fluid logos-tarjetas" />
+        <img src="img/Iconos/Diners.jpeg" alt="Diners Club" class="img-fluid logos-tarjetas" />
+      </div>
+
+      <form id="pagoForm">
+        <h4 class="mt-4 mb-3">Completa tu información</h4>
+        <div class="mb-3">
+          <label for="numeroTarjeta" class="form-label">Número de tarjeta:</label>
+          <input type="text" class="form-control" id="numeroTarjeta" name="numeroTarjeta" required />
+        </div>
+
+        <div class="mb-3">
+          <label for="vencimiento" class="form-label">Vencimiento:</label>
+          <input type="text" class="form-control" id="vencimiento" name="vencimiento" placeholder="MM/AA" required />
+        </div>
+
+        <div class="mb-3">
+          <label for="codigoSeguridad" class="form-label">Código de seguridad:</label>
+          <input type="text" class="form-control" id="codigoSeguridad" name="codigoSeguridad" placeholder="CVV" required />
+        </div>
+
+        <div class="mb-3">
+          <label for="nombreTitular" class="form-label">Nombre del titular como aparece en la tarjeta:</label>
+          <input type="text" class="form-control" id="nombreTitular" name="nombreTitular" required />
+        </div>
+
+        <div class="mb-3">
+          <label for="documentoTitularTipo" class="form-label">Documento del titular:</label>
+          <select class="form-select" id="documentoTitularTipo" name="documentoTitularTipo" required>
+            <option value="cpf">CPF</option>
+            <option value="dni">DNI</option>
+            <option value="otro">Otro</option>
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <input type="text" class="form-control" id="documentoTitularNumero" name="documentoTitularNumero" placeholder="Número de documento" required />
+        </div>
+
+        <div class="mb-4">
+          <label for="email" class="form-label">E-mail:</label>
+          <input type="email" class="form-control" id="email" name="email" required />
+        </div>
+
+        <button id="totalPagar" type="button" class="btn btn-primary w-100" onclick="validarFormularioPago()">Pagar</button>
+
+      <div id="spinnerPago" class="text-center mt-4 d-none">
+        <div class="spinner-border text-primary" role="status">
+          <span class="visually-hidden">Procesando pago...</span>
+        </div>
+        <p class="mt-2">Procesando pago...</p>
+      </div>
+    </form>
+  </div>
+  </main>
+
+   <footer class="bg-hotel-header py-3 shadow-sm text-center mt-5">
+        <p>&copy; 2025 Hotel CHEIJO Resort. Todos los derechos reservados.</p>
+   </footer>
+
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    mostrarTotalPago();
+  });
+</script>
+  <script src="validations.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
